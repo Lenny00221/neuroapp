@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/primary_dark" android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@color/bg" android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FDECEA" app:cardCornerRadius="14dp" app:cardElevation="0dp"
+                app:strokeColor="@color/danger" app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="12dp">
+                    <TextView
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Emergency warning signs"
+                        android:textColor="@color/danger" android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Sudden weakness on one side, drooping face, slurred speech, severe headache or loss of consciousness: do not wait. Get emergency care immediately."
+                        android:textColor="@color/text_dark" android:textSize="13sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEmergency"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:backgroundTint="@color/danger"
+                        android:text="Call emergency (999)" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView style="@style/SectionTitle"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="What are you experiencing?" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMyAppointments"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="My appointments" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroup"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    app:selectionRequired="false" app:singleLine="true" app:singleSelection="true">
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipStroke" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="Stroke" android:text="Stroke" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSpinal" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="Spinal Cord Injury" android:text="Spinal cord injury" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBrain" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="Traumatic Brain Injury" android:text="Brain injury" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipNerve" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:tag="Peripheral Nerve Injury" android:text="Nerve injury" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Or describe your symptoms / condition">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etProblem"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine|textCapSentences" android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMatch"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="Find matching hospitals" />
+
+            <TextView
+                android:id="@+id/tvMatch"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/primary" android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvCount"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:layout_marginBottom="4dp"
+                android:text="Loading hospitals..."
+                android:textColor="@color/text_muted" android:textSize="13sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHospitals"
+                android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

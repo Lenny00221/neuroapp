@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "633343290736",
+    "project_id": "app-neuroo",
+    "storage_bucket": "app-neuroo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:633343290736:android:1f22c9248ecdd2ab7ab3b5",
+        "android_client_info": {
+          "package_name": "com.example.neuroapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJehxBu8kj5eXvB-Sl-jORSAYm9JEwun8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

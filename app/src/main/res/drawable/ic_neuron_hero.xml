@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stylised neuron: soma, dendrites, myelinated axon and synaptic terminals -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="240dp"
+    android:viewportWidth="360" android:viewportHeight="240">
+
+    <!-- dendrites -->
+    <path
+        android:fillColor="#00000000" android:strokeColor="#B3FFFFFF"
+        android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M120,120 C95,100 70,85 40,70 M72,86 C62,62 56,45 50,25 M120,120 C95,128 70,142 35,150 M72,138 C66,165 60,185 55,210 M120,120 C112,90 110,60 120,30 M113,66 C135,54 148,46 165,40 M120,120 C116,150 122,182 135,215" />
+
+    <!-- axon -->
+    <path
+        android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+        android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M140,120 C190,120 215,100 262,100 S325,118 345,110" />
+
+    <!-- myelin sheath segments -->
+    <path
+        android:fillColor="#664DD0E1" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
+        android:pathData="M171,119 a14,9 0 1,0 28,0 a14,9 0 1,0 -28,0 M208,108 a14,9 0 1,0 28,0 a14,9 0 1,0 -28,0 M248,100 a14,9 0 1,0 28,0 a14,9 0 1,0 -28,0 M289,104 a14,9 0 1,0 28,0 a14,9 0 1,0 -28,0" />
+
+    <!-- synaptic terminals -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,70 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M45,25 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M30,150 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M50,210 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M115,30 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M160,40 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M130,215 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M340,110 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- soma and nucleus -->
+    <path
+        android:fillColor="#80DEEA" android:strokeColor="#FFFFFF" android:strokeWidth="3"
+        android:pathData="M98,120 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
+    <path
+        android:fillColor="#00838F"
+        android:pathData="M111,120 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+</vector>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/primary_dark" android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@color/bg" android:orientation="vertical" android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvUsers" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Users" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvPatients" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Patient records" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvHospitals" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hospitals" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvStaffLine"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="4dp" android:textColor="@color/text_muted" android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tabs"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true" app:singleSelection="true">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabHospitals" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:paddingHorizontal="2dp"
+                android:text="Hospitals" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabStaff" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:paddingHorizontal="2dp"
+                android:text="Staff" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabAnalytics" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:paddingHorizontal="2dp"
+                android:text="Analytics" android:textSize="12sp" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <LinearLayout
+            android:id="@+id/rowHospitalButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeed"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Seed sample data" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddHospital"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="4dp" android:layout_weight="1" android:text="Add hospital" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp"
+            android:text="Tap an item to verify, edit or assign"
+            android:textColor="@color/text_muted" android:textSize="12sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHospitals"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvStaff"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:visibility="gone" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollAnalytics"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/llAnalytics"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</LinearLayout>

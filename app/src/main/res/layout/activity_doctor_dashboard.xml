@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/primary_dark" android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_header" />
+
+    <!-- shown instead of contentRoot while the staff account is unverified / has no hospital -->
+    <TextView
+        android:id="@+id/tvPending"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@color/bg" android:padding="24dp"
+        android:textColor="@color/text_dark" android:textSize="15sp" android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/contentRoot"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@color/bg" android:orientation="vertical" android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvUpcoming" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Upcoming appts" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvActive" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active patients" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_margin="4dp" android:layout_weight="1"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:id="@+id/tvCritical" style="@style/StatValue"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <TextView style="@style/StatLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Critical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tabs"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true" app:singleSelection="true">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabAppts" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:paddingHorizontal="2dp"
+                android:text="Upcoming appointments" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabPatients" style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:paddingHorizontal="2dp"
+                android:text="Patient records" android:textSize="12sp" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+        <LinearLayout
+            android:id="@+id/filterRow"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:visibility="gone">
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/filterGroup"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:selectionRequired="true" app:singleSelection="true">
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipActive" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:checked="true" android:text="Active" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipTreated" style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Previously treated" />
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="16dp" android:textColor="@color/text_muted" android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+</LinearLayout>

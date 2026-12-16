@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/primary_dark" android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingBottom="12dp" android:paddingStart="8dp" android:paddingTop="8dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Back" android:textColor="@color/white" />
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Hospital details" android:textColor="@color/white"
+            android:textSize="18sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:background="@color/bg">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/tvName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvVerified"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="12sp" android:textStyle="bold" />
+
+            <TextView style="@style/SectionTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:text="Facility location details" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp" app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+            <TextView android:id="@+id/tvLocName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+            <TextView android:id="@+id/tvLocArea"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+            <TextView android:id="@+id/tvLocAddress"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+            <TextView android:id="@+id/tvLocLandmarks"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+            <TextView android:id="@+id/tvLocHours"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+            <TextView android:id="@+id/tvPhone"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" style="@style/BodyText" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCall"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="Call hospital" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:id="@+id/tvSpecs"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textColor="@color/primary" android:textStyle="bold" />
+            <TextView android:id="@+id/tvFeeRange"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dark" />
+            <TextView android:id="@+id/tvRating"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="#F9A825"
+                android:textSize="16sp" android:textStyle="bold" />
+
+            <TextView style="@style/SectionTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:text="Doctors at this hospital" />
+            <LinearLayout
+                android:id="@+id/doctorList"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView style="@style/SectionTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:text="Rate this hospital" />
+            <RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:numStars="5" android:stepSize="1" android:rating="0" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Share your experience">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etComment"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:text="Submit feedback" />
+
+            <TextView style="@style/SectionTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Recent feedback" />
+            <LinearLayout
+                android:id="@+id/feedbackList"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

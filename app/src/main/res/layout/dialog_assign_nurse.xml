@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingStart="24dp" android:paddingTop="12dp"
+    android:paddingEnd="24dp">
+
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Nurse (same hospital)" android:textColor="@color/text_muted" android:textSize="12sp" />
+    <Spinner
+        android:id="@+id/spNurse"
+        android:layout_width="match_parent" android:layout_height="48dp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Care instruction (e.g. Monitor vitals every 4 hrs)">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etInstruction"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textMultiLine|textCapSentences" android:minLines="2" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

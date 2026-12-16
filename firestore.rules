@@ -1,0 +1,116 @@
+rules_version = '2';
+
+// NeuroCare Firestore rules: hospital-scoped access.
+//
+// Collections
+//   users/{uid}                    role, verified, hospitalId, hospitalName (+ doctor schedule/fee)
+//   hospitals/{id}                 public facility info (static location details, fee range, conditions)
+//   hospitals/{id}/feedback/{id}   patient reviews
+//   patients/{uid_hospitalId}      clinical record of one patient at one hospital
+//   patients/{id}/visits/{id}      visit history (doctor + nursing entries)
+//   appointments/{id}              status Scheduled | Completed | Cancelled
+//   bookedSlots/{doc_date_time}    "this slot is taken" marker (readable by patients, holds no personal data)
+//   careTasks/{id}                 doctor -> nurse requests within one hospital
+//
+// Hospital isolation: a doctor/nurse may touch data only when their profile is verified AND
+// profile.hospitalId equals the document's hospitalId.
+//
+// NOTE (dev only): users/create below lets anyone self-register as 'admin' because the app's
+// register dropdown offers Admin. Before release, remove 'admin' from that list and create
+// admins in the Firebase console.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && profile().get('role', '') == 'admin'; }
+    function isStaff() {
+      return signedIn()
+          && profile().get('role', '') in ['doctor', 'nurse']
+          && profile().get('verified', false) == true
+          && profile().get('hospitalId', '') != '';
+    }
+    function isDoctor() { return isStaff() && profile().role == 'doctor'; }
+    function isNurse()  { return isStaff() && profile().role == 'nurse'; }
+    function atMyHospital(hid) { return isStaff() && hid != '' && profile().hospitalId == hid; }
+    // patient record ids are "<patientUid>_<hospitalId>"
+    function ownsRecord(rid) { return signedIn() && rid.split('_')[0] == request.auth.uid; }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (
+            request.auth.uid == userId
+         || isAdmin()
+         || (resource.data.get('role', '') == 'doctor' && resource.data.get('verified', false) == true)
+         || atMyHospital(resource.data.get('hospitalId', '')));
+      allow create: if isAdmin() || (signedIn() && request.auth.uid == userId
+          && request.resource.data.role in ['patient', 'doctor', 'nurse', 'admin']
+          && request.resource.data.verified == (request.resource.data.role in ['patient', 'admin']));
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']));
+      allow delete: if isAdmin();
+    }
+
+    match /hospitals/{hid} {
+      allow read: if true;   // public: the register screen lists hospitals before sign-in
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ratingAvg', 'ratingCount']));
+
+      match /feedback/{fid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      }
+    }
+
+    match /patients/{rid} {
+      allow read: if isAdmin() || ownsRecord(rid) || atMyHospital(resource.data.get('hospitalId', ''));
+      allow create: if isAdmin()
+          || atMyHospital(request.resource.data.hospitalId)
+          || (ownsRecord(rid) && request.resource.data.patientUid == request.auth.uid
+              && request.resource.data.status == 'Waiting');
+      allow update: if isAdmin()
+          || (isDoctor() && atMyHospital(resource.data.hospitalId)
+              && request.resource.data.hospitalId == resource.data.hospitalId)
+          || (isNurse() && atMyHospital(resource.data.hospitalId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+                  ['vitalsBp', 'vitalsTemp', 'vitalsPulse', 'vitals', 'nursingNotes',
+                   'vitalsDate', 'updatedAt', 'updatedBy']));
+      allow delete: if isAdmin();
+
+      match /visits/{vid} {
+        function recordHospital() {
+          return get(/databases/$(database)/documents/patients/$(rid)).data.get('hospitalId', '');
+        }
+        allow read: if isAdmin() || atMyHospital(recordHospital());
+        allow create: if atMyHospital(recordHospital());
+      }
+    }
+
+    match /appointments/{aid} {
+      allow read: if isAdmin()
+          || atMyHospital(resource.data.get('hospitalId', ''))
+          || (signedIn() && resource.data.get('patientId', '') == request.auth.uid);
+      allow create: if isAdmin() || (signedIn()
+          && request.resource.data.patientId == request.auth.uid
+          && request.resource.data.status == 'Scheduled');
+      allow update: if isAdmin() || (isDoctor() && atMyHospital(resource.data.hospitalId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']));
+    }
+
+    match /bookedSlots/{sid} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (signedIn() && request.resource.data.bookedBy == request.auth.uid);
+      allow delete: if isAdmin() || atMyHospital(resource.data.get('hospitalId', ''));
+    }
+
+    match /careTasks/{tid} {
+      allow read: if isAdmin() || atMyHospital(resource.data.get('hospitalId', ''));
+      allow create: if isAdmin() || (isDoctor() && atMyHospital(request.resource.data.hospitalId)
+          && request.resource.data.doctorId == request.auth.uid);
+      allow update: if isAdmin() || (isNurse() && atMyHospital(resource.data.hospitalId)
+          && resource.data.nurseId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']));
+    }
+  }
+}
